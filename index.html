@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operation: Forever | Heart Mainframe Security</title>
+    <meta name="description" content="Critical Security Incident - Immediate Response Required">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Scanline Effect Overlay -->
+    <div class="scanlines"></div>
+
+    <!-- Main Terminal Container -->
+    <div id="terminal">
+        <!-- Header -->
+        <div class="terminal-header">
+            <div class="terminal-buttons">
+                <span class="btn-red"></span>
+                <span class="btn-yellow"></span>
+                <span class="btn-green"></span>
+            </div>
+            <div class="terminal-title">
+                <i class="fas fa-shield-halved"></i> HEART MAINFRAME SECURITY CONSOLE
+            </div>
+            <div class="terminal-status">
+                <span id="connection-status"><i class="fas fa-circle"></i> CONNECTED</span>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-label">
+                <span>THREAT LEVEL:</span>
+                <span id="level-indicator">1 / 5</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-stages">
+                <span class="stage active" data-level="1">SIEM</span>
+                <span class="stage" data-level="2">OSINT</span>
+                <span class="stage" data-level="3">CRYPTO</span>
+                <span class="stage" data-level="4">EXPLOIT</span>
+                <span class="stage" data-level="5">PAYLOAD</span>
+            </div>
+        </div>
+
+        <!-- Console Output -->
+        <div class="console-output" id="console-output">
+            <!-- Dynamic content will be injected here -->
+        </div>
+
+        <!-- Command Input -->
+        <div class="command-input-container">
+            <span class="prompt">root@heart:~$</span>
+            <input type="text" id="command-input" class="command-input" autocomplete="off" spellcheck="false" autofocus>
+            <span class="cursor-blink"></span>
+        </div>
+    </div>
+
+    <!-- Proposal Modal (Hidden) -->
+    <div id="proposal-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="confetti-container" id="confetti-container"></div>
+            <div class="proposal-text">
+                <div class="glitch-text" data-text="WILL YOU MARRY ME?">WILL YOU MARRY ME?</div>
+            </div>
+            <div class="proposal-image">
+                <i class="fas fa-heart heart-icon"></i>
+            </div>
+            <div class="proposal-buttons">
+                <button id="yes-btn" class="proposal-btn yes-btn">
+                    <i class="fas fa-check"></i> YES!
+                </button>
+            </div>
+            <div class="proposal-footer">
+                <p>System compromised by love. No patch available. <br> Love you kanna </br> 💚</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio (Optional) -->
+    <audio id="bg-music" loop>
+        <source src="" type="audio/mpeg">
+    </audio>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

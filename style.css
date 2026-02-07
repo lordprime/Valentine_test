@@ -1,0 +1,476 @@
+/* ========================================
+   OPERATION: FOREVER - Cyberpunk Terminal CSS
+   ======================================== */
+
+/* CSS Variables */
+:root {
+    --bg-dark: #0d0d0d;
+    --bg-terminal: #0a0a0a;
+    --neon-green: #00ff00;
+    --neon-green-dim: #00cc00;
+    --neon-green-glow: rgba(0, 255, 0, 0.3);
+    --neon-red: #ff0000;
+    --neon-red-glow: rgba(255, 0, 0, 0.3);
+    --neon-yellow: #ffff00;
+    --neon-cyan: #00ffff;
+    --text-dim: #666666;
+    --text-muted: #444444;
+    --border-color: #1a1a1a;
+    --font-mono: 'Courier New', 'Consolas', 'Monaco', monospace;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: var(--bg-dark);
+    font-family: var(--font-mono);
+    color: var(--neon-green);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Scanline Effect */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1) 0px,
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    animation: scanline-flicker 0.1s infinite;
+}
+
+@keyframes scanline-flicker {
+    0%, 100% { opacity: 0.03; }
+    50% { opacity: 0.06; }
+}
+
+/* Terminal Container */
+#terminal {
+    width: 100%;
+    max-width: 900px;
+    height: 90vh;
+    max-height: 700px;
+    background: var(--bg-terminal);
+    border: 1px solid var(--neon-green-dim);
+    border-radius: 8px;
+    box-shadow: 
+        0 0 20px var(--neon-green-glow),
+        inset 0 0 60px rgba(0, 255, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Terminal Header */
+.terminal-header {
+    background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.terminal-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.terminal-buttons span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.btn-red { background: #ff5f56; }
+.btn-yellow { background: #ffbd2e; }
+.btn-green { background: #27ca40; }
+
+.terminal-title {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.terminal-title i {
+    color: var(--neon-green);
+    margin-right: 8px;
+}
+
+.terminal-status {
+    font-size: 11px;
+}
+
+.terminal-status i {
+    color: var(--neon-green);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Progress Bar */
+.progress-container {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#level-indicator {
+    color: var(--neon-green);
+    font-weight: bold;
+}
+
+.progress-bar {
+    height: 4px;
+    background: var(--border-color);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 20%;
+    background: linear-gradient(90deg, var(--neon-green-dim), var(--neon-green));
+    box-shadow: 0 0 10px var(--neon-green-glow);
+    transition: width 0.5s ease;
+}
+
+.progress-stages {
+    display: flex;
+    justify-content: space-between;
+}
+
+.progress-stages .stage {
+    font-size: 10px;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    border: 1px solid var(--text-muted);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.progress-stages .stage.active {
+    color: var(--neon-green);
+    border-color: var(--neon-green);
+    background: rgba(0, 255, 0, 0.1);
+    box-shadow: 0 0 8px var(--neon-green-glow);
+}
+
+.progress-stages .stage.completed {
+    color: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    background: rgba(0, 255, 255, 0.1);
+}
+
+/* Console Output */
+.console-output {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.console-output::-webkit-scrollbar {
+    width: 6px;
+}
+
+.console-output::-webkit-scrollbar-track {
+    background: var(--bg-terminal);
+}
+
+.console-output::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 3px;
+}
+
+.console-line {
+    margin-bottom: 4px;
+    opacity: 0;
+    animation: fadeIn 0.1s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.console-line.system {
+    color: var(--neon-cyan);
+}
+
+.console-line.error {
+    color: var(--neon-red);
+}
+
+.console-line.success {
+    color: var(--neon-green);
+}
+
+.console-line.warning {
+    color: var(--neon-yellow);
+}
+
+.console-line.info {
+    color: var(--text-dim);
+}
+
+.console-line.highlight {
+    color: var(--neon-green);
+    background: rgba(0, 255, 0, 0.1);
+    padding: 2px 4px;
+    border-left: 2px solid var(--neon-green);
+}
+
+.log-entry {
+    color: var(--text-dim);
+    font-size: 12px;
+}
+
+.log-entry.suspicious {
+    color: var(--neon-red);
+    background: rgba(255, 0, 0, 0.1);
+    padding: 2px 4px;
+}
+
+/* Command Input */
+.command-input-container {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border-top: 1px solid var(--border-color);
+}
+
+.prompt {
+    color: var(--neon-green);
+    margin-right: 10px;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.command-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--neon-green);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    caret-color: var(--neon-green);
+}
+
+.command-input::placeholder {
+    color: var(--text-muted);
+}
+
+.cursor-blink {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: var(--neon-green);
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Proposal Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(10px);
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    text-align: center;
+    padding: 60px;
+    position: relative;
+}
+
+.proposal-text {
+    margin-bottom: 40px;
+}
+
+.glitch-text {
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--neon-green);
+    text-shadow: 
+        0 0 20px var(--neon-green),
+        0 0 40px var(--neon-green),
+        0 0 60px var(--neon-green);
+    animation: glitch 1s infinite;
+    position: relative;
+}
+
+@keyframes glitch {
+    0%, 90%, 100% {
+        transform: translate(0);
+    }
+    92% {
+        transform: translate(-2px, 2px);
+    }
+    94% {
+        transform: translate(2px, -2px);
+    }
+    96% {
+        transform: translate(-2px, -2px);
+    }
+    98% {
+        transform: translate(2px, 2px);
+    }
+}
+
+.proposal-image {
+    margin-bottom: 40px;
+}
+
+.heart-icon {
+    font-size: 100px;
+    color: var(--neon-red);
+    animation: heartbeat 1s infinite;
+    filter: drop-shadow(0 0 20px var(--neon-red));
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.15); }
+}
+
+.proposal-btn {
+    padding: 20px 60px;
+    font-size: 24px;
+    font-family: var(--font-mono);
+    border: 2px solid var(--neon-green);
+    background: transparent;
+    color: var(--neon-green);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.proposal-btn:hover {
+    background: var(--neon-green);
+    color: var(--bg-dark);
+    box-shadow: 0 0 30px var(--neon-green-glow);
+}
+
+.proposal-footer {
+    margin-top: 40px;
+    color: var(--text-dim);
+    font-size: 14px;
+}
+
+/* Typing Cursor */
+.typing-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: var(--neon-green);
+    animation: blink 0.7s step-end infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+}
+
+/* ASCII Art Styling */
+.ascii-art {
+    white-space: pre;
+    font-size: 10px;
+    line-height: 1.2;
+    color: var(--neon-green);
+    margin: 10px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    #terminal {
+        height: 95vh;
+        max-height: none;
+        border-radius: 0;
+    }
+
+    .terminal-title {
+        display: none;
+    }
+
+    .progress-stages .stage {
+        font-size: 8px;
+        padding: 3px 5px;
+    }
+
+    .console-output {
+        font-size: 12px;
+        padding: 15px;
+    }
+
+    .glitch-text {
+        font-size: 28px;
+    }
+
+    .heart-icon {
+        font-size: 60px;
+    }
+
+    .proposal-btn {
+        padding: 15px 40px;
+        font-size: 18px;
+    }
+}
